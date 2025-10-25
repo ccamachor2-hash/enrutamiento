@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Infografía: Evolución de la Gestión de Redes</title>
+    <style>
+        /* Estilos Generales y Tipografía */
+        body { font-family: 'Open Sans', Arial, sans-serif; line-height: 1.6; background-color: #e9ecef; color: #343a40; margin: 0; padding: 0; }
+        .timeline-wrapper { max-width: 1100px; margin: 50px auto; padding: 0 20px; text-align: center; }
+        
+        /* --------------------- ENCABEZADO ACADÉMICO --------------------- */
+        .header-academico {
+            background-color: #004085; /* Azul oscuro institucional */
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center; /* AÑADIDO: Asegura que todo el texto esté centrado */
+        }
+        .header-academico h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .header-academico p {
+            font-size: 1.1em;
+            margin: 3px 0;
+        }
+        .header-academico .separator {
+            width: 80%;
+            height: 2px;
+            background-color: #ffc107; /* Línea de acento color oro */
+            margin: 10px auto;
+        }
+        /* -------------------------------------------------------------------------- */
+
+        h2 { color: #004085; margin-bottom: 50px; border-bottom: 4px solid #0056b3; display: inline-block; padding-bottom: 8px; font-weight: 700; font-size: 2em; }
+
+        /* Estilo de la Línea de Tiempo Horizontal */
+        .timeline-horizontal { display: flex; justify-content: space-between; position: relative; padding: 20px 0; }
+        
+        /* Línea central con gradiente de colores vivos */
+        .timeline-horizontal::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(to right, #ffc107, #ff9800, #03a9f4, #4caf50);
+            transform: translateY(-50%);
+        }
+
+        /* Contenedores de las Etapas (Tarjetas) */
+        .timeline-item {
+            flex: 1;
+            margin: 0 15px;
+            padding: 30px 20px;
+            position: relative;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-align: left;
+            transition: all 0.4s ease-in-out;
+            min-height: 280px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25); 
+        }
+
+        /* Indicador circular en la línea horizontal */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background-color: white;
+            border: 6px solid;
+            z-index: 2;
+        }
+
+        /* Colores de las Etapas y Borde Superior */
+        .manual { border-top: 10px solid #ffc107; } 
+        .manual::after { border-color: #ffc107; }
+        .snmp { border-top: 10px solid #03a9f4; } 
+        .snmp::after { border-color: #03a9f4; }
+        .aisdn { border-top: 10px solid #4caf50; } 
+        .aisdn::after { border-color: #4caf50; }
+
+        /* Contenido de la tarjeta */
+        .period { font-size: 1em; color: #6c757d; font-style: italic; margin-bottom: 15px; display: block; font-weight: 500; }
+        h3 { color: #343a40; margin-top: 0; margin-bottom: 15px; font-size: 1.5em; font-weight: 600; }
+        .key-points { padding-left: 20px; font-size: 1em; list-style-type: '👉 '; }
+        .key-points li { margin-bottom: 10px; }
+        .key-points b { color: #004085; font-weight: 700; } 
+
+        /* Conclusión (Separada) */
+        .conclusion { margin-top: 60px; padding: 30px; background-color: #d1ecf1; border: 2px solid #bee5eb; border-radius: 12px; text-align: center; color: #0c5460; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+    <div class="header-academico">
+        <h1>UNIVERSIDAD ESTATAL DE MILAGRO (UNEMI)</h1>
+        <p>Facultad de Ciencias e Ingeniería | Modalidad en Línea</p>
+        <div class="separator"></div>
+        <p>Asignatura: **Tecnologías de Conmutación y Enrutamiento** | Grupo 2</p>
+    </div>
+
+    <div class="timeline-wrapper">
+        <h2>Infografía: Comparación de Etapas en la Gestión de Redes</h2>
+
+        <div class="timeline-horizontal">
+
+            <div class="timeline-item manual">
+                <div>
+                    <h3>1. Gestión Manual 🔧</h3>
+                    <span class="period">Pre-1980s / 1980s</span>
+                </div>
+                <ul class="key-points">
+                    <li><b>Enfoque:</b> Intervención Humana Directa, configuraciones por CLI.</li>
+                    <li><b>Resuelve:</b> Control Básico de conectividad en redes estáticas.</li>
+                    <li><b>Desafío:</b> Alto Error Humano y Nula Escalabilidad.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item snmp">
+                <div>
+                    <h3>2. SNMP Clásico 📊</h3>
+                    <span class="period">1980s - 2010s</span>
+                </div>
+                <ul class="key-points">
+                    <li><b>Enfoque:</b> Centralización de monitoreo (NMS, Agentes, MIB).</li>
+                    <li><b>Resuelve:</b> Escalabilidad en la recolección estandarizada de datos.</li>
+                    <li><b>Desafío:</b> **Reactividad** (solo reporta el fallo) y Seguridad Limitada (v1/v2c).</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item aisdn">
+                <div>
+                    <h3>3. Gestión IA/SDN 🤖</h3>
+                    <span class="period">2010s - Actualidad</span>
+                </div>
+                <ul class="key-points">
+                    <li><b>Enfoque:</b> **Automatización Proactiva** (IA/ML) y Control Lógico (SDN).</li>
+                    <li><b>Resuelve:</b> Complejidad de las redes y lentitud de reacción.</li>
+                    <li><b>Desafío:</b> Integración con infraestructura Legada y Talento Especializado.</li>
+                </ul>
+            </div>
+            
+        </div>
+
+        <div class="conclusion">
+            **CONCLUSIÓN SOBRE DESAFÍOS :** La gestión ha pasado de ser **Reactiva** a **Proactiva y Predictiva**. El desafío principal vigente hoy es la **Integración de los sistemas modernos (IA/SDN)** con la infraestructura de red **Legada**.
+        </div>
+    </div>
+
+</body>
+</html>
